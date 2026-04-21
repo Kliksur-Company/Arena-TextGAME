@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Arena Mobile</title>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            margin: 0; padding: 0; font-family: -apple-system, sans-serif; 
+            background: #ebedf0; display: flex; justify-content: center; height: 100vh; 
+        }
+        .app {
+            width: 100%; max-width: 500px; background: white;
+            display: flex; flex-direction: column; padding: 20px;
+        }
+        .stats { 
+            background: #f0f2f5; padding: 20px; border-radius: 20px; 
+            text-align: center; font-size: 30px; font-weight: bold; margin-bottom: 20px;
+        }
+        .btn {
+            width: 100%; padding: 18px; border-radius: 15px; border: none;
+            font-size: 18px; font-weight: bold; cursor: pointer; margin-bottom: 10px;
+        }
+        .btn:active { transform: scale(0.97); opacity: 0.9; }
+        .btn-work { background: #4bb34b; color: white; }
+        .btn-shop { background: #ff9e00; color: white; }
+        .btn-promo { background: #4a76a8; color: white; }
+        input {
+            width: 100%; padding: 15px; border: 2px solid #e1e3e6;
+            border-radius: 15px; font-size: 16px; margin-bottom: 10px; text-align: center;
+        }
+        .admin { background: #fff3cd; padding: 15px; border-radius: 15px; margin-top: 10px; border: 2px dashed #856404; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div id="status" style="text-align:center; color:#888; margin-bottom:10px;">Текстовая Арена v1.0</div>
+    <div class="stats">💰 <span id="balance">0</span></div>
+
+    <button class="btn btn-work" onclick="work()">⚔️ БИТЬ МОНСТРА (+1)</button>
+    <button class="btn btn-shop" onclick="buy()">🛡️ КУПИТЬ ЩИТ (50)</button>
+
+    <div style="margin-top: auto;">
+        <input type="text" id="promoInput" placeholder="Промокод">
+        <button class="btn btn-promo" onclick="checkPromo()">ВВЕСТИ</button>
+        
+        <div id="adminPanel" class="hidden">
+            <div class="admin">
+                <center><b>🛠 АДМИН-МЕНЮ</b></center>
+                <button class="btn" style="background:black; color:white; margin-top:10px;" onclick="addGold(1000)">+1000 МОНЕТ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Загрузка данных (сохранение)
+    let coins = parseInt(localStorage.getItem('coins')) || 0;
+    updateUI();
+
+    function updateUI() {
+        document.getElementById('balance').innerText = coins;
+        localStorage.setItem('coins', coins); // Сохраняем в память телефона
+    }
+
+    function work() {
+        coins += 1;
+        updateUI();
+    }
+
+    function buy() {
+        if (coins >= 50) {
+            coins -= 50;
+            alert("Щит куплен! Защита +10");
+            updateUI();
+        } else {
+            alert("Нужно больше золота!");
+        }
+    }
+
+    function checkPromo() {
+        const code = document.getElementById('promoInput').value.trim();
+        if (code === "828182ADMIN291VK") {
+            document.getElementById('adminPanel').classList.toggle('hidden');
+        } else if (code === "FightingArena91") {
+            coins += 100;
+            alert("Бонус 100 монет!");
+            updateUI();
+        } else {
+            alert("Код не работает");
+        }
+        document.getElementById('promoInput').value = "";
+    }
+
+    function addGold(n) {
+        coins += n;
+        updateUI();
+    }
+</script>
+
+</body>
+</html>
